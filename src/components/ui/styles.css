@@ -1,0 +1,90 @@
+.ui-button {
+  border: 1px solid transparent;
+  background: #f3f4f6;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ui-button:hover { filter: brightness(0.98); }
+.ui-button-sm { padding: 4px; font-size: 0.9rem; }
+.ui-button-ghost { background: transparent; border-color: transparent; }
+.ui-button-destructive { background: #fee2e2; color: #7f1d1d; }
+.ui-input { padding: 8px 10px; border-radius: 6px; border: 1px solid #e5e7eb; }
+.ui-alert-backdrop { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.3); }
+.ui-alert-content { background: white; padding: 16px; border-radius: 8px; min-width: 320px; }
+.ui-alert-title { margin: 0 0 6px 0; }
+.ui-alert-description { margin: 0 0 12px 0; color: #374151; }
+.ui-alert-header { margin-bottom: 8px; }
+.ui-icon { display: inline-flex; align-items: center; justify-content: center; }
+.animate-spin { animation: ui-spin 1s linear infinite; }
+@keyframes ui-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Tree specific styles to resemble the provided design */
+.tree-node { position: relative; background: #fff; border-radius: 8px; }
+.tree-node::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 0;
+  border-left: 2px dashed #d1d5db;
+  z-index: 0;
+  opacity: 0.9;
+}
+.tree-node::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 18px;
+  width: 12px;
+  height: 0;
+  border-top: 2px dashed #d1d5db;
+  z-index: 1;
+  opacity: 0.9;
+}
+.avatar { width: 36px; height: 36px; font-size: 14px; }
+.node-label { display: inline-block; }
+.node-input { width: 100%; }
+
+/* Small plus button near label to match image */
+.ui-button + .ui-button { margin-left: 6px; }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .tree-node { padding: 8px; }
+  .avatar { width: 30px; height: 30px; }
+}
+
+/* blur effect when modal open */
+.blurred { filter: blur(3px); }
+
+/* Enhanced styles for tree layout and responsiveness */
+.tree-root { padding: 12px; }
+.tree-node { display: flex; align-items: center; gap: 12px; padding: 8px 12px; box-shadow: 0 1px 2px rgba(16,24,40,0.04); border: 1px solid #eef2f7; background: linear-gradient(180deg,#ffffff,#fbfdff); }
+.tree-node + .tree-node { margin-top: 8px; }
+.tree-node .avatar { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+.avatar { background: linear-gradient(135deg,#34d399,#10b981); width: 40px; height: 40px; border-radius: 9999px; box-shadow: 0 4px 10px rgba(16,24,40,0.06); }
+.node-label { font-size: 14px; color: #0f172a; }
+.node-actions { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+.node-actions .ui-button { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 8px; background: #e5e1e1;    font-size: large; box-shadow: 0 1px 2px rgba(2,6,23,0.04); }
+.node-actions .ui-button:hover { transform: translateY(-1px); }
+
+/* Connector tuning: only show vertical line if not root (approx via left offset) */
+.tree-node[data-depth='0']::before, .tree-node[data-depth='0']::after { display: none; }
+
+/* Horizontal connector line from left edge to avatar center */
+.tree-node .connector { position: absolute; left: -12px; top: 50%; width: 12px; transform: translateY(-50%); border-top: 2px dashed #d1d5db; }
+
+/* Toggle button larger icon */
+.toggle-button {  line-height: 1; }
+
+/* Make nodes stack visually tighter on small screens */
+@media (max-width: 480px) {
+  .tree-node { gap: 8px; padding: 6px 8px; }
+  .avatar { width: 32px; height: 32px; font-size: 12px; }
+  .node-label { font-size: 13px; }
+  .node-actions .ui-button { width: 30px; height: 30px; }
+}
+
+

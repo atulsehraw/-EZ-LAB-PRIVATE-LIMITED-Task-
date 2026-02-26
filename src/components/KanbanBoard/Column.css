@@ -1,0 +1,179 @@
+.column {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  min-height: 500px;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.column-blue .column-header {
+  background-color: #0ea5e9;
+}
+
+.column-orange .column-header {
+  background-color: #f59e0b;
+}
+
+.column-green .column-header {
+  background-color: #10b981;
+}
+
+.column-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card-count {
+  background-color: rgba(255, 255, 255, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cards-container {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-card-section {
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.add-card-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #f3f4f6;
+  border: 1px dashed #d1d5db;
+  border-radius: 6px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-card-btn:hover {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.add-card-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-card-input input {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.add-card-input input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.add-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-confirm,
+.btn-cancel {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-confirm {
+  background-color: #0ea5e9;
+  color: #ffffff;
+}
+
+.btn-confirm:hover {
+  background-color: #0284c7;
+}
+
+.btn-cancel {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.btn-cancel:hover {
+  background-color: #d1d5db;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .column {
+    min-height: 400px;
+  }
+
+  .column-header {
+    padding: 10px 12px;
+  }
+
+  .column-title {
+    font-size: 15px;
+  }
+
+  .cards-container {
+    padding: 10px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .column {
+    min-height: 350px;
+  }
+
+  .column-header {
+    padding: 8px 10px;
+  }
+
+  .column-title {
+    font-size: 14px;
+  }
+
+  .card-count {
+    font-size: 11px;
+  }
+
+  .cards-container {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .add-card-section {
+    padding: 8px;
+  }
+}
